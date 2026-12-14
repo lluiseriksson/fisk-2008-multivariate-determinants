@@ -483,6 +483,14 @@ def verify_q11_n5_d3() -> dict:
     a5 = build_symbolic_linear_product_a(5)
     M3 = [[a5.get((i, 3 - j), {}) for j in range(4)] for i in range(4)]
 
+    # Verify exact entry sparsity of M^(3) at n=5: (3, 0) = a_{3,3} is identically 0,
+    # while the other 15 entries are nonzero with strictly positive monomial coefficients.
+    assert M3[3][0] == {}, "Expected M^(3)_{3,0} = a_{3,3} == 0 at n=5"
+    for r in range(4):
+        for c in range(4):
+            if (r, c) != (3, 0):
+                assert len(M3[r][c]) > 0 and all(v > 0 for v in M3[r][c].values())
+
     # All 36 2x2 minors
     for r in itertools.combinations(range(4), 2):
         for c in itertools.combinations(range(4), 2):
@@ -610,12 +618,28 @@ def verify_q11_negative_regimes_and_repairs() -> dict:
     M4_L = [[c_L.get((i, 4 - j), {}) for j in range(5)] for i in range(5)]
     det4_L = mat_det_poly1(M4_L)
     deg_L = max(det4_L.keys())
-    assert deg_L == 11 and det4_L[11] == Fraction(-15552)
+    expected_poly11 = {
+        11: Fraction(-15552),
+        10: Fraction(2098224),
+        9: Fraction(-2872638),
+        8: Fraction(25369398),
+        7: Fraction(37241604),
+        6: Fraction(42092928),
+        5: Fraction(31109394),
+        4: Fraction(7596282),
+        3: Fraction(875160),
+        2: Fraction(32400),
+    }
+    assert deg_L == 11 and det4_L == expected_poly11
 
-    # Concrete n=5, d=4, L=134 witness
+    # Concrete n=5, d=4: verify L=133 positive and L=134 negative
+    c_5_133 = linear_product_coeffs([5, 1, 1, 133, 266], [1, 3, 399, 1, 1])
+    det_5_133 = exact_det_int([[c_5_133.get((i, 4 - j), 0) for j in range(5)] for i in range(5)])
+    assert det_5_133 == 16728822640882966920673920 and det_5_133 > 0
+
     c_5_134 = linear_product_coeffs([5, 1, 1, 134, 268], [1, 3, 402, 1, 1])
     det_5_134 = exact_det_int([[c_5_134.get((i, 4 - j), 0) for j in range(5)] for i in range(5)])
-    assert det_5_134 == -10738698529659472309483296
+    assert det_5_134 == -10738698529659472309483296 and det_5_134 < 0
 
     # 3. Shifted univariate b_k = 1 failure: (x+y)^4 (x+y+1)^3 and strictly positive eps=1/1000
     M5_lim = [

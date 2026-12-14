@@ -119,3 +119,28 @@ def test_negative_control_mutated_q7_deg2_diagonal_is_stable() -> None:
     f2 = vzf.det_2x2_trivariate(A2, B2, C2)
     F2 = vzf.compute_q7_Fk(f2, 2)
     assert all(v < 0 for v in F2.values())
+
+
+def test_manuscript_certificate_synchronization() -> None:
+    """Verify every headline integer certificate in paper/main.tex matches verified values."""
+    tex = (ROOT / "paper" / "main.tex").read_text(encoding="utf-8")
+    tex_norm = tex.replace("{,}", "").replace("- ", "-")
+    required_exact_integers = [
+        "-43814184",
+        "-10738698529659472309483296",
+        "16728822640882966920673920",
+        "-1044",
+        "17481",
+        "-7721598",
+        "1760",
+        "-7936",
+        "-2436638820312",
+        "-14814287859920656689885600000000000000",
+        "1211562",
+        "-249426",
+    ]
+    for tok in required_exact_integers:
+        assert tok in tex_norm, f"Certificate {tok} missing or mismatched in paper/main.tex"
+    # Ensure the truncated 35-digit H_3 typo can never reappear
+    assert "-14814287859920656689885600000000000 " not in tex_norm
+    assert "-14814287859920656689885600000000000<" not in tex_norm

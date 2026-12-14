@@ -31,6 +31,7 @@
 \newcommand{\CC}{\mathbb{C}}
 \newcommand{\ZZ}{\mathbb{Z}}
 \newcommand{\NN}{\mathbb{N}}
+\newcommand{\QQ}{\mathbb{Q}}
 \newcommand{\diag}{\operatorname{diag}}
 \newcommand{\tr}{\operatorname{tr}}
 \newcommand{\RePart}{\operatorname{Re}}
@@ -44,20 +45,26 @@
 \maketitle
 
 \begin{abstract}
-In his 2008 monograph \emph{Questions about determinants and polynomials} (arXiv:0808.1850), Steve Fisk proposed a program of open problems linking multivariate real stability ($\PP_k^+$), total positivity, and Hurwitz stability ($\HH_1$). While univariate coefficient questions were resolved or advanced by Br\"and\'en (2011) and Yoshida (2010), and the Hankel and Toeplitz stability problems (Questions 8, 9, and 10) were recently settled, the genuinely multivariate determinantal problems in Questions 6, 7, and 11 remained open. We resolve all three.
+In his 2008 monograph \emph{Questions about determinants and polynomials} (arXiv:0808.1850), Steve Fisk proposed a program of open problems linking multivariate real stability ($\PP_k^+$), total nonnegativity, and Hurwitz stability ($\HH_1$). We resolve the three genuinely multivariate determinantal problems in Fisk's list, namely Questions 6, 7, and 11.
 
-First, for Question 11, we establish a complete exact classification over all $(n, d) \in \NN^2$: for positive linear products $f(x, y) = \prod_{k=1}^n (x + b_k y + c_k) = \sum a_{i,j} x^i y^j$ with $b_k, c_k > 0$, the $(d+1)\times(d+1)$ coefficient matrix $M^{(d)}(f) = (a_{i, d-j})_{0 \le i, j \le d}$ is totally nonnegative for all $b_k, c_k > 0$ if and only if $d \le 2$, or $n \le 4$, or $(n, d) = (5, 3)$. In the positive regimes we prove a universal two-orbit identity for $\det M^{(2)}$ valid for all $n \ge 1$ and explicit sum-of-squares decompositions for $\det M^{(3)}$ at $n = 4$ and $n = 5$; in the negative regimes we prove an exact closed-form asymptotic determinant $[L^6]\det M^{(3)}(f_{m,L}) = -m(m-3)/2 < 0$ for all $m = n - 2 \ge 4$ (all $n \ge 6, d \ge 3$) and an explicit degree-$11$ family for $(n, d) = (5, 4)$ (all $d \ge 4$). Even in the shifted univariate subclass $b_k \equiv 1$, total nonnegativity fails at $d = 5$ via a Hessenberg-Toeplitz reduction, whereas fixing all $c_k$ equal or all ratios $b_k/c_k$ equal restores total nonnegativity for all $(n, d)$ via shifted Pascal submatrices.
+First, for Question 11, we establish a complete exact classification over all $(n, d) \in \NN^2$: for positive linear products $f(x, y) = \prod_{k=1}^n (x + b_k y + c_k) = \sum a_{i,j} x^i y^j$ with $b_k, c_k > 0$, the $(d+1)\times(d+1)$ coefficient matrix $M^{(d)}(f) = (a_{i, d-j})_{0 \le i, j \le d}$ is totally nonnegative for all $b_k, c_k > 0$ if and only if $d \le 2$, or $n \le 4$, or $(n, d) = (5, 3)$. In the positive regimes we establish a universal two-orbit identity for $\det M^{(2)}$ valid for all $n \ge 1$ and explicit sum-of-squares decompositions for $\det M^{(3)}$ at $n = 4$ and $n = 5$; we also prove purely algebraically that the coefficient of $u_i^3 v_i u_j v_j^3$ in $\det M^{(3)}$ equals the symmetric quadratic form $Q_{n-2}(w) = \sum w_r^2 - \sum_{r<s} w_r w_s$ for every $n \ge 2$, explaining the phase transition at $n = 5 \to 6$. In the negative regimes we prove an exact closed-form asymptotic determinant $[L^6]\det M^{(3)}(f_{m,L}) = -m(m-3)/2 < 0$ for all $m = n - 2 \ge 4$ (all $n \ge 6, d \ge 3$) and exhibit a degree-$11$ one-parameter family for $(n, d) = (5, 4)$ (all $d \ge 4$). Even in the shifted univariate subclass $b_k \equiv 1$, total nonnegativity fails at $d = 5$ via a Hessenberg-Toeplitz reduction, whereas fixing all $c_k$ equal or all ratios $b_k/c_k$ equal restores total nonnegativity for all $(n, d)$ via shifted Pascal submatrices.
 
-Second, we establish an exact column-reversal bridge between Questions 6 and 11 and disprove Question 6 for every integer $d \ge 2$ on $\PP_2^+$ by an explicit rank-$2$ base pencil and an exact degree-preserving inductive lifting construction $f \mapsto (1 + Lx + y)f$. Even on positive linear products, Question 6 fails for $d \in \{3, 4, 5, 6, 7\}$ (while $d = 1$ coincides with Fisk's open Question 5).
+Second, we establish an exact column-reversal bridge between Questions 6 and 11. This bridge shows that Fisk's own Remark 10 example already refutes Question 6 at $d = 2$ (a consequence not observed in Fisk's monograph), and we extend the refutation on $\PP_2^+$ to every integer $d \ge 2$ via an explicit rank-$2$ base pencil and a degree-preserving inductive lift $f \mapsto (1 + Lx + y)f$. On positive linear products, Question 6 also fails for $d \in \{3, 4, 5, 6, 7\}$, while $d = 1$ coincides with Fisk's open Question 5.
 
-Third, we disprove both claims of Question 7 (Hurwitz stability at $k = 2$ and uniform coefficient sign for all $k$) already at the sharp minimal degree $\deg(f) = 2$ via explicit $2\times 2$ positive definite pencils, simultaneously for $k = 2$ and $k = 3$ at $\deg(f) = 3$ via a single rank-$1$-perturbed identity triple, and even on positive linear products at $n = 4, k = 2$. Every identity, inequality, and certificate is independently verified by a zero-float exact rational verifier, a $60$-digit \texttt{mpmath} check, a \texttt{pytest} suite with adversarial negative controls, and a standalone \texttt{Init}-only Lean 4.36.0 formalization.
+Third, we disprove both claims of Question 7 (Hurwitz stability at $k = 2$ and uniform coefficient sign for all $k$) at the sharp minimal degree $\deg(f) = 2$ via explicit $2\times 2$ positive definite pencils, simultaneously for $k = 2$ and $k = 3$ at $\deg(f) = 3$ via a single rank-$1$-perturbed identity triple, and even on positive linear products at $n = 4, k = 2$. All finite symbolic polynomial identities, minor enumerations, and exact integer certificates are verified by a zero-float exact rational Python verifier (AST $(0,0,0)$), independently cross-checked at $60$ decimal digits in \texttt{mpmath} and in \texttt{pytest -W error} (including manuscript certificate synchronization); in addition, the constructive univariate and quadratic-form algebraic identities, positive definiteness proofs, degree-$2$ Question 7 formula, and concrete determinant and Routh-Hurwitz witness evaluations are formally verified in a standalone \texttt{Init}-only Lean 4.36.0 development.
 \end{abstract}
 
 \section{Introduction and Main Results}
 
-Following Steve Fisk \cite{Fisk2008}, let $\UU_k$ denote the class of real polynomials $f(x_1, \dots, x_k) \in \RR[x_1, \dots, x_k]$ that are nonvanishing whenever $\ImPart(x_1) > 0, \dots, \ImPart(x_k) > 0$ (real stable polynomials in the sense of Borcea and Br\"and\'en \cite{BorceaBranden2009}), let $\PP_k^+ \subset \UU_k$ denote the subclass of real stable polynomials whose coefficients are all positive (or strictly nonnegative in closure), and let $\HH_1 \subset \RR[x]$ denote the class of Hurwitz stable univariate polynomials (all complex roots in the closed left half-plane $\{z \in \CC : \RePart(z) \le 0\}$). In one variable, $\PP_1^+$ consists of polynomials with positive coefficients and only real negative roots. A fundamental source of polynomials in $\PP_k^+$ is determinantal pencils $f(x_1, \dots, x_k) = \det(I_n + \sum_{r=1}^k x_r A_r)$ with real symmetric positive definite matrices $A_1, \dots, A_k \succ 0$ (and positive semidefinite limits $A_r \succeq 0$); in particular, diagonal pencils yield the subclass $\LL_k^+ \subset \PP_k^+$ of products of linear forms with positive coefficients.
+Following Steve Fisk \cite[Definition 1]{Fisk2008}, we use the following classes of polynomials with real coefficients:
+\begin{itemize}
+\item $\UU_k$ consists of all $f(x_1, \dots, x_k) \in \RR[x_1, \dots, x_k]$ such that $f(\sigma_1, \dots, \sigma_k) \neq 0$ whenever $\ImPart(\sigma_1) > 0, \dots, \ImPart(\sigma_k) > 0$ (real stable polynomials in the sense of Borcea and Br\"and\'en \cite{BorceaBranden2009}).
+\item $\PP_k^+$ consists of all polynomials in $\UU_k$ whose coefficients are all positive. In one variable, $\PP_1^+$ consists of polynomials with positive coefficients and only real negative roots.
+\item $\HH_1$ consists of all univariate real polynomials whose complex roots all lie in the closed left half-plane $\{z \in \CC : \RePart(z) \le 0\}$ (Hurwitz stable polynomials).
+\end{itemize}
+A canonical source of polynomials in $\PP_k^+$ is determinantal pencils $f(x_1, \dots, x_k) = \det(I_n + \sum_{r=1}^k x_r A_r)$ where $A_1, \dots, A_k$ are real symmetric positive definite ($n\times n$) matrices: real stability follows from the Hermitian pencil property (if $\ImPart(\sigma_r) > 0$, then $\ImPart(\sum \sigma_r A_r) \succ 0$ precludes any null vector), and every monomial coefficient of $\det(I_n + \sum x_r A_r)$ is a sum of positive principal minors and mixed discriminants of positive definite matrices, hence strictly positive. When $A_1, \dots, A_k$ are simultaneously diagonal with positive diagonal entries, we obtain the subclass $\LL_k^+ \subset \PP_k^+$ of products of linear forms with strictly positive coefficients.
 
-In \cite{Fisk2008}, Fisk collected a series of influential questions on determinantal operators preserving $\PP_1^+$, $\HH_1$, and total positivity. Question 1 (infinite log-concavity of $\PP_1^+$) was proved by Br\"and\'en \cite{Branden2011}, who also obtained partial results on Question 2; Yoshida \cite{Yoshida2010} obtained partial results on Question 3; and the univariate Hankel and Toeplitz stability problems (Questions 8, 9, and 10) were recently resolved in \cite{Eriksson2026FiskHankel}. The genuinely multivariate determinantal problems, namely Questions 6, 7, and 11, have remained open. We state them verbatim in normalized notation and present their resolution.
+In \cite{Fisk2008}, Fisk collected a program of questions on determinantal operators preserving $\PP_1^+$, $\HH_1$, and total positivity. Question 1 (infinite log-concavity of $\PP_1^+$) was proved by Br\"and\'en \cite{Branden2011}, who also obtained partial results on Question 2; Yoshida \cite{Yoshida2010} obtained partial results on Question 3; and the univariate Hankel and derivative Toeplitz problems (Questions 8, 9, and 10) were addressed in the unrefereed registry deposit \cite{Eriksson2026FiskHankel}. Here we settle the three multivariate determinantal questions in \cite{Fisk2008}: Questions 6, 7, and 11.
 
 \subsection{Fisk's Question 11: Exact Phase Diagram}
 
@@ -71,9 +78,9 @@ a_{1,d} & a_{1,d-1} & \cdots & a_{1,0} \\
 a_{d,d} & a_{d,d-1} & \cdots & a_{d,0}
 \end{pmatrix}
 \end{equation}
-and asks to show that $M^{(d)}(f)$ is totally positive (meaning every minor is nonnegative, or strictly positive whenever structurally nonzero; in Fisk's terminology ``totally positive'' allows zero entries when $d \ge n$, since $a_{i,j} = 0$ for $i + j > n$). In Remark 10 of \cite{Fisk2008}, Fisk observes that the claim fails for general $f \in \PP_2^+$ already at $d = 2$ (via a $3\times 3$ positive definite pencil with $\det M^{(2)} = -1760$), while all $2\times 2$ minors are nonnegative for every $f \in \PP_2^+$ and $\det M^{(2)}$ for $n = 3$ linear factors expands into $7$ positive monomials.
+and asks to show that $M^{(d)}(f)$ is totally positive. Because $a_{i,j} = 0$ whenever $i + j > n$ (in particular whenever $2d > n$), the appropriate interpretation is total nonnegativity (every minor is nonnegative, and strictly positive whenever not identically zero by degree constraints). In Remark 10 of \cite{Fisk2008}, Fisk notes that total nonnegativity fails for general $f \in \PP_2^+$ already at $d = 2$ (via a $3\times 3$ positive definite pencil with $\det M^{(2)} = -1760$), while all $2\times 2$ minors are nonnegative for every $f \in \PP_2^+$ and $\det M^{(2)}$ for $n = 3$ linear factors expands into $7$ positive monomials.
 
-Our first main theorem gives the exact classification of Question 11 across every $(n, d) \in \NN^2$.
+Our first main theorem gives the complete exact classification of Question 11 across every $(n, d) \in \NN^2$.
 
 \begin{theorem}[Exact Classification of Fisk's Question 11]\label{thm:q11}
 Let $n, d \ge 1$ be integers. The matrix $M^{(d)}(f)$ is totally nonnegative for all positive linear products $f(x, y) = \prod_{k=1}^n (x + b_k y + c_k)$ ($b_k, c_k > 0$) if and only if
@@ -82,19 +89,20 @@ d \le 2, \qquad \text{or} \qquad n \le 4, \qquad \text{or} \qquad (n, d) = (5, 3
 \end{equation}
 More precisely:
 \begin{enumerate}
-\item[(i)] \textbf{Universal $d = 2$ identity.} Writing $u_k = 1/c_k > 0$ and $v_k = b_k/c_k > 0$ so that $f(x, y) = (\prod_{k=1}^n c_k)\,\tilde{f}(x, y)$ with $\tilde{f}(x, y) = \prod_{k=1}^n (1 + u_k x + v_k y)$, all nine $2\times 2$ minors of $M^{(2)}(\tilde{f})$ have strictly nonnegative monomial coefficients for every $n \ge 1$ (and strictly positive monomial coefficients for every $n \ge 4$), and for every $n \ge 1$,
+\item[(i)] \textbf{Universal $d = 2$ identity.} Writing $u_k = 1/c_k > 0$ and $v_k = b_k/c_k > 0$ so that $f(x, y) = (\prod_{k=1}^n c_k)\,\tilde{f}(x, y)$ with $\tilde{f}(x, y) = \prod_{k=1}^n (1 + u_k x + v_k y)$, all nine $2\times 2$ minors of $M^{(2)}(\tilde{f})$ have nonnegative monomial coefficients for every $n \ge 1$ (and are nonzero with positive coefficients for every $n \ge 4$), and for every $n \ge 1$,
 \begin{equation}\label{eq:d2-universal}
 \det M^{(2)}(\tilde{f})
 = \sum_{1 \le j < k \le n} u_j v_j u_k v_k (u_j v_k + u_k v_j)
-+ 3 \sum_{1 \le i < j < k \le n} u_i v_i u_j v_j u_k v_k > 0.
++ 3 \sum_{1 \le i < j < k \le n} u_i v_i u_j v_j u_k v_k \ge 0,
 \end{equation}
-\item[(ii)] \textbf{Exact positivity for $n \le 4$ (all $d \ge 1$) and $(n, d) = (5, 3)$.} For $n = 4$, $250$ of the $251$ minors of $M^{(4)}(\tilde{f})$ have strictly nonnegative monomial coefficients, while the unique remaining minor $\det M^{(3)}(\tilde{f})$ admits an exact sum-of-squares decomposition (Theorem \ref{thm:sos-n4-n5}). For $(n, d) = (5, 3)$, all $36$ minors of order $2$ and all $16$ minors of order $3$ have strictly positive monomial coefficients, and $\det M^{(3)}(\tilde{f})$ admits an exact sum-of-squares decomposition.
+with strict inequality $\det M^{(2)}(\tilde{f}) > 0$ for all $n \ge 2$ (and $\det M^{(2)}(\tilde{f}) = 0$ at $n = 1$).
+\item[(ii)] \textbf{Exact positivity for $n \le 4$ (all $d \ge 1$) and $(n, d) = (5, 3)$.} For $n = 4$, $250$ of the $251$ minors of $M^{(4)}(\tilde{f})$ have nonnegative monomial coefficients, while the unique remaining minor $\det M^{(3)}(\tilde{f})$ admits an exact sum-of-squares decomposition (Theorem \ref{thm:sos-n4-n5}). For $(n, d) = (5, 3)$, the corner entry $M^{(3)}(\tilde{f})_{3,0} = a_{3,3}$ vanishes identically (since $3 + 3 > 5$), while the remaining $15$ entries, all $36$ minors of order $2$, and all $16$ minors of order $3$ are nonzero with positive monomial coefficients, and $\det M^{(3)}(\tilde{f})$ admits an exact sum-of-squares decomposition and is strictly positive for all $u_k, v_k > 0$.
 \item[(iii)] \textbf{Failure for all $n \ge 6, d \ge 3$.} For $m = n - 2 \ge 4$ and $f_{m,L}(x, y) = (1 + x + y)^m (1 + Lx + y)(1 + x + Ly)$, the determinant $\det M^{(3)}(f_{m,L})$ is a polynomial of degree $6$ in $L$ with exact leading coefficient
 \begin{equation}\label{eq:lead-m}
 [L^6]\det M^{(3)}(f_{m,L}) = -\frac{m(m - 3)}{2} < 0 \qquad (\forall\, m \ge 4).
 \end{equation}
 In particular, $\det M^{(3)}(f_{4,30}) = -43{,}814{,}184 < 0$, refuting total nonnegativity of $M^{(d)}$ for all $n \ge 6$ and $d \ge 3$.
-\item[(iv)] \textbf{Failure for $n = 5, d \ge 4$.} For $u = (5, 1, 1, L, 2L)$ and $v = (1, 3, 3L, 1, 1)$, $\det M^{(4)}(\tilde{f})$ has degree $11$ in $L$ with leading coefficient $-15{,}552 < 0$; at $L = 134$, $\det M^{(4)}(\tilde{f}) = -10{,}738{,}698{,}529{,}659{,}472{,}309{,}483{,}296 < 0$, refuting total nonnegativity of $M^{(d)}$ for $n = 5$ and all $d \ge 4$.
+\item[(iv)] \textbf{Failure for $n = 5, d \ge 4$.} For $u = (5, 1, 1, L, 2L)$ and $v = (1, 3, 3L, 1, 1)$, $\det M^{(4)}(\tilde{f}_L)$ has degree $11$ in $L$ with leading coefficient $-15{,}552 < 0$ (full polynomial in Appendix \ref{app:data}); evaluating at $L = 134$ gives $\det M^{(4)}(\tilde{f}_{134}) = -10{,}738{,}698{,}529{,}659{,}472{,}309{,}483{,}296 < 0$, refuting total nonnegativity of $M^{(d)}$ for $n = 5$ and all $d \ge 4$.
 \item[(v)] \textbf{Failure in the shifted univariate subclass ($b_k \equiv 1$).} Even when all $b_k = 1$, $M^{(5)}((x+y)^4(x+y+1)^3)$ has determinant $-1044 < 0$, and the strictly positive perturbation $(x + y + 10^{-3})^4(x + y + 1)^3$ has $\det M^{(5)} \approx -990.382 < 0$.
 \end{enumerate}
 \end{theorem}
@@ -115,13 +123,13 @@ $n \ge 6$ & True (Rem.\ 10) & True \eqref{eq:d2-universal} & \textbf{False} \eqr
 \end{tabular}
 \end{table}
 
-Conceptually, the sharp transition between $n \in \{4, 5\}$ and $n \ge 6$ at $d = 3$ is governed by a single symmetric quadratic form in the remaining $m = n - 2$ products $w_r = u_r v_r$: the coefficient of $u_i^3 v_i u_j v_j^3$ in $\det M^{(3)}(\tilde{f})$ is precisely
+As we prove purely algebraically in Proposition \ref{prop:Qm}, the sharp transition at $d = 3$ between $n \in \{4, 5\}$ and $n \ge 6$ reflects an exact closed-form identity valid for every $n \ge 2$: the coefficient of $u_i^3 v_i u_j v_j^3$ in $\det M^{(3)}(\tilde{f})$ is precisely the symmetric quadratic form
 \[
-Q_m(w) := \sum_{r=1}^m w_r^2 - \sum_{1 \le r < s \le m} w_r w_s,
+Q_{n-2}(w) := \sum_{r \in [n]\setminus\{i,j\}} w_r^2 - \sum_{\substack{r < s \\ r, s \in [n]\setminus\{i,j\}}} w_r w_s \qquad (w_r := u_r v_r),
 \]
-which is strictly positive on $\RR_{>0}^2$ for $m = 2$ ($n = 4$), positive semidefinite for $m = 3$ ($n = 5$) via $2 Q_3(w) = (w_1-w_2)^2 + (w_1-w_3)^2 + (w_2-w_3)^2$, and strictly indefinite for all $m \ge 4$ ($n \ge 6$), taking the value $Q_m(1, \dots, 1) = -m(m-3)/2 < 0$.
+which is positive definite on $\RR_{>0}^2$ for $n = 4$, positive semidefinite for $n = 5$ via $2 Q_3(w) = (w_1-w_2)^2 + (w_1-w_3)^2 + (w_2-w_3)^2$, and strictly indefinite for all $n \ge 6$, taking value $Q_m(1, \dots, 1) = -m(m-3)/2 < 0$ for all $m = n - 2 \ge 4$.
 
-Furthermore, we identify the exact structural conditions that restore Question 11 for all $(n, d) \in \NN^2$:
+Furthermore, we identify two natural structural conditions that restore Question 11 for all $(n, d) \in \NN^2$:
 
 \begin{proposition}[Structural Repairs for Question 11]\label{prop:repair}
 Let $f(x, y) = \prod_{k=1}^n (x + b_k y + c_k)$ with $b_k, c_k > 0$. If either (a) all constants $c_1 = \dots = c_n = c$ are equal, or (b) all ratios $b_1/c_1 = \dots = b_n/c_n = v$ are equal, then $M^{(d)}(f)$ is totally nonnegative for every $n \ge 1$ and every $d \ge 1$.
@@ -133,7 +141,7 @@ For $f(x, y) = \sum_{i,j \ge 0} a_{i,j} x^i y^j \in \PP_2^+$ and an integer $d \
 \begin{equation}\label{eq:Fd-def}
 F_d(f)(x) := \sum_{i \ge 0} \det\big(a_{i+r,\, s}\big)_{0 \le r, s \le d} \, x^i
 \end{equation}
-and asks to show that $F_d(f) \in \PP_1^+$ for every positive integer $d$. (Here, as in \cite{Fisk2008}, belonging to $\PP_1^+$ up to a global sign requires all coefficients to share a common sign and all roots to be real and negative.)
+and asks to show that $F_d(f) \in \PP_1^+$ for every positive integer $d$. (Allowing a global sign, $F_d(f)$ must have all nonzero coefficients of the same sign and only real negative roots.)
 
 \begin{theorem}[Refutation of Fisk's Question 6 for All $d \ge 2$]\label{thm:q6}
 \begin{enumerate}
@@ -143,12 +151,12 @@ c_0 = (-1)^{d(d+1)/2} \det M^{(d)}(f), \qquad
 c_{n-d} = (-1)^{d(d+1)/2} \prod_{r=0}^d a_{n-d+r,\, d-r}.
 \]
 In particular, whenever $\det M^{(d)}(f) < 0$, we have $c_0 c_{n-d} < 0$, so $F_d(f)$ has a strictly positive real root and $F_d(f) \notin \PP_1^+$.
-\item[(ii)] \textbf{Universal refutation on $\PP_2^+$ for all $d \ge 2$.} For every integer $d \ge 2$, there exists a polynomial $f_d \in \PP_2^+$ of total degree $d + 1$ whose transform $F_d(f_d)(x) = c_0 + c_1 x$ is linear with $c_0 c_1 < 0$, hence possesses a strictly positive real root $-c_0/c_1 > 0$. In particular, Fisk's Question 6 fails for every $d \ge 2$.
+\item[(ii)] \textbf{Universal refutation on $\PP_2^+$ for all $d \ge 2$.} Applying (i) to Fisk's Remark 10 pencil immediately refutes Question 6 at $d = 2$ ($F_2(f_{\text{Fisk}})(x) = 1760 - 7936 x$, positive root $55/248$), a consequence not observed in \cite{Fisk2008}. Extending this failure to every integer $d \ge 2$ (and in particular all $d \ge 3$), for every $d \ge 2$ there exists a polynomial $f_d \in \PP_2^+$ of total degree $d + 1$ whose transform $F_d(f_d)(x) = c_0 + c_1 x$ is linear with $c_0 c_1 < 0$, hence possesses a strictly positive real root $-c_0/c_1 > 0$.
 \item[(iii)] \textbf{Failure on positive linear products.} Restricting to $f \in \LL_2^+$, Question 6 also fails for $d = 3$ (all $n \ge 6$), $d = 4$ ($n = 5$), and explicitly for $d \in \{5, 6, 7\}$.
 \end{enumerate}
 \end{theorem}
 
-The case $d = 1$ of Question 6 depends only on the first two $y$-slices $f_0(x), f_1(x)$ (which interlace), so it coincides verbatim with Fisk's Question 5 \cite[Remark 6]{Fisk2008}, which remains open.
+The remaining case $d = 1$ of Question 6 depends only on the first two $y$-slices $f_0(x) = \sum a_{i,0} x^i$ and $f_1(x) = \sum a_{i,1} x^i$, which interlace ($f_0 + y f_1 \in \UU_2$). It therefore coincides with Fisk's Question 5 \cite[Question 5 and Remark 6]{Fisk2008}, which asks whether $f \leftarrow g$ in $\PP_1^+$ ($f = \sum a_i x^i$, $g = \sum b_i x^i$) implies $\sum_i (a_i b_{i+1} - a_{i+1} b_i) x^i \in \PP_1^+$; Question 5 (hence $d = 1$ of Question 6) remains open.
 
 \subsection{Fisk's Question 7: Sharp Refutation at Minimal Degrees}
 
@@ -156,7 +164,7 @@ For $f(x, y, z) = \sum_{r, c \ge 0} f_{r,c}(x) y^c z^r \in \PP_3^+$ and an integ
 \begin{equation}\label{eq:Q7-def}
 \Phi_k(f)(x, y, z) := \sum_{r, c \ge 0} \det\big(f_{r+p,\, c+q}(x)\big)_{0 \le p, q \le k-1} \, y^c z^r
 \end{equation}
-and poses two claims: (a) for $k = 2$, $\Phi_2(f)(x, \alpha, \beta) \in \HH_1$ is Hurwitz stable for all $\alpha, \beta > 0$; and (b) for all $k \ge 2$, all nonzero coefficients of $\Phi_k(f)(x, y, z)$ have the same sign.
+and poses two assertions: (a) for $k = 2$, $\Phi_2(f)(x, \alpha, \beta)$ is stable (i.e., Hurwitz stable, $\in \HH_1$, in Fisk's Definition 1) for all $\alpha, \beta > 0$; and (b) for all $k \ge 2$, all nonzero coefficients of $\Phi_k(f)(x, y, z)$ have the same sign. Because every counterexample below exhibits non-real roots with strictly positive real part, claim (a) is refuted under both the Hurwitz-stability reading and any stronger real-rootedness reading.
 
 \begin{theorem}[Complete Refutation of Fisk's Question 7]\label{thm:q7}
 Both claims of Fisk's Question 7 are false, already at the sharp minimal degree $\deg(f) = 2$:
@@ -183,7 +191,7 @@ f(x, y, z) = (1 + 100x + 100y + z)(1 + 100x + 10y + 100z)(1 + 100x + y + 2z)(1 +
 \]
 the negated specialization $-\Phi_2(f)(x, 1, 1)$ is a degree-$6$ polynomial whose third Routh-Hurwitz minor is strictly negative:
 \[
-H_3 = -14{,}814{,}287{,}859{,}920{,}656{,}689{,}885{,}600{,}000{,}000{,}000 < 0,
+H_3 = -14{,}814{,}287{,}859{,}920{,}656{,}689{,}885{,}600{,}000{,}000{,}000{,}000 < 0,
 \]
 with open right half-plane roots $\RePart(x) \approx +0.008831$. By contrast, for every product of $n = 2$ positive linear forms, $\Phi_2(f)$ has all negative coefficients and $\Phi_2(f)(x, \alpha, \beta) \in \HH_1$ for all $\alpha, \beta > 0$.
 \end{enumerate}
@@ -220,20 +228,28 @@ For (b), entry $(i, j)$ of $M^{(d)}(f)$ is $a_{i,\, d-j}$, whose total degree is
 \end{proof}
 
 \begin{lemma}[Multisymmetric Bidegree Stabilization]\label{lem:stab}
-Let $P_n(u_1, \dots, u_n; v_1, \dots, v_n)$ be a family of polynomials symmetric under simultaneous permutations of $(u_k, v_k)$ and compatible under specialization ($P_n(\dots, u_n=0, v_n=0) = P_{n-1}$). Suppose every monomial appearing in $P_n$ has total $u$-degree $p$ and total $v$-degree $q$. Then every monomial in $P_n$ depends on at most $p + q$ indices $k \in [n]$, and the coefficient of each $S_n$-orbit of monomials is independent of $n$ for all $n \ge p + q$. In particular, an orbit identity verified at $n_0 = p + q$ holds identically for every $n \ge 1$.
+Let $\{P_n(u_1, \dots, u_n; v_1, \dots, v_n)\}_{n \ge 1}$ and $\{Q_n(u_1, \dots, u_n; v_1, \dots, v_n)\}_{n \ge 1}$ be two families of polynomials that are each symmetric under simultaneous permutations of the pairs $(u_k, v_k)$ and compatible under specialization ($P_n(\dots, u_n=0, v_n=0) = P_{n-1}$, and likewise for $Q_n$). Suppose every monomial appearing in $P_n$ or $Q_n$ has total $u$-degree $p$ and total $v$-degree $q$. Then every monomial depends on at most $p + q$ indices $k \in [n]$, and the coefficient of each $S_n$-orbit is independent of $n$ for all $n \ge p + q$. In particular, $P_n \equiv Q_n$ for every $n \ge 1$ if and only if $P_{n_0} \equiv Q_{n_0}$ at $n_0 = p + q$; likewise, $P_n$ has nonnegative coefficients for every $n \ge 1$ if and only if $P_{n_0}$ has nonnegative coefficients at $n_0 = p + q$.
 \end{lemma}
 
 \begin{proof}
-A monomial $\prod_{k=1}^n u_k^{\alpha_k} v_k^{\beta_k}$ with $\sum_k \alpha_k = p$ and $\sum_k \beta_k = q$ has at most $p + q$ indices $k$ with $\alpha_k + \beta_k \ge 1$. By symmetry, every $S_n$-orbit has a representative supported on $\{1, \dots, m\}$ with $m \le p + q$. Setting $u_k = v_k = 0$ for $k > n_0$ maps $P_n$ onto $P_{n_0}$ and leaves the coefficient of every monomial supported on $\{1, \dots, n_0\}$ unchanged; specializing further to $n < n_0$ preserves the same orbit identity with empty sums over $k > n$ vanishing.
+A monomial $\prod_{k=1}^n u_k^{\alpha_k} v_k^{\beta_k}$ with $\sum_k \alpha_k = p$ and $\sum_k \beta_k = q$ has at most $p + q$ indices $k$ with $\alpha_k + \beta_k \ge 1$. By symmetry, every $S_n$-orbit has a representative supported on $\{1, \dots, m\}$ with $m \le p + q$. Setting $u_k = v_k = 0$ for $k > n_0$ maps $P_n$ and $Q_n$ onto $P_{n_0}$ and $Q_{n_0}$ while leaving the coefficient of every monomial supported on $\{1, \dots, n_0\}$ unchanged; specializing further to $n < n_0$ preserves both polynomial equality and coefficient nonnegativity.
 \end{proof}
 
 \section{Proof of Theorem \texorpdfstring{\ref{thm:q11}}{1.1}: Positive Regimes of Question 11}
 
 \subsection{The Case \texorpdfstring{$d = 1$}{d = 1} and the Universal \texorpdfstring{$d = 2$}{d = 2} Identity}
 
-For $d = 1$, $M^{(1)}(\tilde{f}) = \begin{pmatrix} a_{0,1} & a_{0,0} \\ a_{1,1} & a_{1,0} \end{pmatrix}$ has positive entries and determinant $a_{0,1} a_{1,0} - a_{0,0} a_{1,1} = \sum_{k=1}^n u_k v_k > 0$ (and more generally is nonnegative for all $f \in \PP_2^+$ by interlacing \cite[Remark 10]{Fisk2008}).
+For $d = 1$, $M^{(1)}(\tilde{f}) = \begin{pmatrix} a_{0,1} & a_{0,0} \\ a_{1,1} & a_{1,0} \end{pmatrix}$ has nonnegative entries ($a_{1,1} = 0$ at $n = 1$, all entries positive for $n \ge 2$) and determinant
+\[
+a_{0,1} a_{1,0} - a_{0,0} a_{1,1} = e_1(u) e_1(v) - \sum_{k \neq l} u_k v_l = \sum_{k=1}^n u_k v_k > 0.
+\]
 
-For $d = 2$, every entry $a_{i, 2-j}$ of $M^{(2)}(\tilde{f})$ is nonnegative (and strictly positive for $i + (2 - j) \le n$). Every $2\times 2$ minor of $M^{(2)}(\tilde{f})$ on rows $(r_1, r_2)$ and columns $(c_1, c_2)$ is homogeneous of $u$-degree $p = r_1 + r_2 \le 3$ and $v$-degree $q = (2 - c_1) + (2 - c_2) \le 3$, so $p + q \le 6$. Likewise, the full $3\times 3$ determinant $\det M^{(2)}(\tilde{f})$ is homogeneous of bidegree $(p, q) = (0+1+2,\, 2+1+0) = (3, 3)$, so $p + q = 6$. By Lemma \ref{lem:stab}, both coefficientwise positivity of all nine $2\times 2$ minors and the two-orbit identity \eqref{eq:d2-universal} hold for \emph{all} $n \ge 1$ if and only if they hold at $n = 6$. Direct exact polynomial expansion at $n = 6$ (\texttt{verify/verify\_zero\_float.py}, function \texttt{verify\_q11\_d2\_universal}) confirms that all nine $2\times 2$ minors have strictly positive monomial coefficients (and vanish only for $n < 2$ or structurally zero submatrices at $n = 2, 3$ upon specializing $u_k, v_k = 0$) and that in $\det M^{(2)}(\tilde{f})$ all $4$-, $5$-, and $6$-variable orbits vanish identically, leaving exactly the $50 = 2\binom{6}{2} + \binom{6}{3}$ positive monomials of \eqref{eq:d2-universal}. In particular, at $n = 3$ this recovers the $2\binom{3}{2} + \binom{3}{3} = 7$ positive monomials noted by Fisk \cite[Remark 10]{Fisk2008}, and proves $M^{(2)}(f)$ is totally nonnegative for every $n \ge 1$ (and strictly totally positive for every $n \ge 4$).
+For $d = 2$, every entry $a_{i, 2-j}$ of $M^{(2)}(\tilde{f})$ is a symmetric, specialization-compatible polynomial with nonnegative coefficients. Every $2\times 2$ minor of $M^{(2)}(\tilde{f})$ on rows $(r_1, r_2)$ and columns $(c_1, c_2)$ is homogeneous of $u$-degree $p = r_1 + r_2 \le 3$ and $v$-degree $q = (2 - c_1) + (2 - c_2) \le 3$, so $p + q \le 6$. Likewise, both sides of \eqref{eq:d2-universal} are symmetric, specialization-compatible polynomials of bidegree $(p, q) = (3, 3)$, so $p + q = 6$. By Lemma \ref{lem:stab}, both coefficientwise nonnegativity of all nine $2\times 2$ minors and the two-orbit identity \eqref{eq:d2-universal} hold for \emph{all} $n \ge 1$ if and only if they hold at $n = 6$. Direct exact polynomial expansion at $n = 6$ (\texttt{verify/verify\_zero\_float.py}, function \texttt{verify\_q11\_d2\_universal}) confirms that:
+\begin{itemize}
+\item all nine $2\times 2$ minors at $n = 6$ are nonzero with positive monomial coefficients (and specializing $u_k, v_k = 0$ yields nonnegative coefficients for all $n \ge 1$, and strictly positive values for $n \ge 4$ since every $2\times 2$ minor contains a monomial of support size at most $4$);
+\item in $\det M^{(2)}(\tilde{f})$ at $n = 6$, all $4$-, $5$-, and $6$-variable orbits vanish identically, leaving exactly the $50 = 2\binom{6}{2} + \binom{6}{3}$ positive monomials of \eqref{eq:d2-universal}.
+\end{itemize}
+At $n = 1$, both sums in \eqref{eq:d2-universal} are empty and $\det M^{(2)}(\tilde{f}) = 0$; for every $n \ge 2$, the first sum is nonempty and strictly positive. At $n = 3$, \eqref{eq:d2-universal} recovers the $2\binom{3}{2} + \binom{3}{3} = 7$ positive monomials noted by Fisk \cite[Remark 10]{Fisk2008}. Hence $M^{(2)}(f)$ is totally nonnegative for every $n \ge 1$ (and strictly totally positive for every $n \ge 4$).
 
 \subsection{Exact Sum-of-Squares Proofs for \texorpdfstring{$n \le 4$}{n <= 4} (All \texorpdfstring{$d$}{d}) and \texorpdfstring{$(n, d) = (5, 3)$}{(n, d) = (5, 3)}}
 
@@ -247,7 +263,7 @@ Set $w_r := u_r v_r$ for $r \in [n]$, and for $S \subseteq [n]$ write $w_S := \p
 &\quad + w_{[4]} \sum_{\{i,j\}\sqcup\{k,l\}=[4]} \Big(u_i u_j (v_k - v_l)^2 + v_k v_l (u_i - u_j)^2\Big)
 + R_4(u, v),
 \end{align}
-where $\{k, l\} = [4] \setminus \{i, j\}$ in the first sum, the second sum runs over all $\binom{4}{2} = 6$ ordered bipartitions $(\{i,j\}, \{k,l\})$ of $[4]$, and $R_4(u, v)$ is a sum of $52$ strictly positive monomials forming four $S_4$-orbits:
+where $\{k, l\} = [4] \setminus \{i, j\}$ in the first sum, the second sum runs over all $\binom{4}{2} = 6$ ordered bipartitions $(\{i,j\}, \{k,l\})$ of $[4]$, and $R_4(u, v)$ is a sum of $52$ positive monomials forming four $S_4$-orbits:
 \begin{align*}
 R_4(u, v) &=
   1 \cdot \sum_{\text{orbit}} u_1^2 v_1 u_2^2 v_2 u_3 v_3^3 u_4 v_4
@@ -263,7 +279,7 @@ with orbit sizes $12, 24, 12, 4$ respectively ($12 + 24 + 12 + 4 = 52$).
 &\quad + \sum_{S \in \binom{[5]}{4}} w_S \sum_{\{i,j\}\sqcup\{k,l\}=S} \Big(u_i u_j (v_k - v_l)^2 + v_k v_l (u_i - u_j)^2\Big)
 + R_5(u, v),
 \end{align}
-where $R_5(u, v)$ is a sum of $275$ strictly positive monomials forming six $S_5$-orbits: the four lifted orbits of $R_4$ (coefficients $+1, +2, +1, +3$ and orbit sizes $60, 120, 60, 10$) together with two $5$-variable orbits,
+where $R_5(u, v)$ is a sum of $275$ positive monomials forming six $S_5$-orbits: the four lifted orbits of $R_4$ (coefficients $+1, +2, +1, +3$ and orbit sizes $60, 120, 60, 10$) together with two $5$-variable orbits,
 \[
 4 \cdot \sum_{\text{orbit}} u_1^2 v_1 u_2 v_2^2 u_3 v_3 u_4 v_4 u_5 v_5
 + 6 \cdot \sum_{\text{orbit}} u_1^2 v_1^2 u_2 v_2 u_3 v_3 u_4 v_4 u_5 v_5,
@@ -274,13 +290,55 @@ In particular, $\det M^{(3)}(\tilde{f}) > 0$ for all $u_k, v_k > 0$ when $n \in 
 \end{theorem}
 
 \begin{proof}
-Both \eqref{eq:sos-n4} and \eqref{eq:sos-n5} (scaled by $2$ to clear the factor $1/2$ in $\ZZ[u, v]$) are finite polynomial identities in $8$ and $10$ indeterminates of total bidegree $(6, 6)$, verified exhaustively with exact integer polynomial arithmetic in \texttt{verify/verify\_zero\_float.py} (\texttt{verify\_q11\_n4\_all\_d} and \texttt{verify\_q11\_n5\_d3}). Every summand on the right-hand side is nonnegative for $u_k, v_k > 0$, and the remainders $R_4, R_5$ are strictly positive.
+Both \eqref{eq:sos-n4} and \eqref{eq:sos-n5} (multiplied by $2$ to stay in $\ZZ[u, v]$) are finite polynomial identities in $8$ and $10$ indeterminates of bidegree $(6, 6)$, verified exhaustively with exact integer polynomial arithmetic in \texttt{verify/verify\_zero\_float.py} (\texttt{verify\_q11\_n4\_all\_d} and \texttt{verify\_q11\_n5\_d3}). Every summand on the right-hand side is nonnegative for $u_k, v_k > 0$, and the remainders $R_4, R_5$ are strictly positive.
 \end{proof}
 
 \begin{proof}[Completion of the Positive Regimes of Theorem \ref{thm:q11}]
-For $n = 4$, Lemma \ref{lem:nest} shows that total nonnegativity of $M^{(d)}(\tilde{f})$ for all $d \ge 1$ is equivalent to total nonnegativity of the $5\times 5$ matrix $M^{(4)}(\tilde{f})$. Exhaustive exact symbolic computation of all $\sum_{k=1}^5 \binom{5}{k}^2 = 251$ minors of $M^{(4)}(\tilde{f})$ (\texttt{verify\_q11\_n4\_all\_d}) shows that exactly $250$ minors have strictly nonnegative monomial coefficients, while the unique minor with any negative monomial coefficient is the $4\times 4$ minor on rows $(0,1,2,3)$ and columns $(1,2,3,4)$, which by Lemma \ref{lem:nest}(a) is precisely $\det M^{(3)}(\tilde{f})$. By Theorem \ref{thm:sos-n4-n5}(a), $\det M^{(3)}(\tilde{f}) > 0$ for all $u_k, v_k > 0$. Taking the limit $u_k, v_k \to 0^+$ for unused indices extends total nonnegativity to all $n \le 3$ and all $d \ge 1$.
+For $n = 4$, Lemma \ref{lem:nest} shows that total nonnegativity of $M^{(d)}(\tilde{f})$ for all $d \ge 1$ is equivalent to total nonnegativity of the $5\times 5$ matrix $M^{(4)}(\tilde{f})$. Exhaustive exact symbolic computation of all $\sum_{k=1}^5 \binom{5}{k}^2 = 251$ minors of $M^{(4)}(\tilde{f})$ (\texttt{verify\_q11\_n4\_all\_d}) shows that $250$ minors have nonnegative monomial coefficients, while the unique minor with any negative monomial coefficient is the $4\times 4$ minor on rows $(0,1,2,3)$ and columns $(1,2,3,4)$, which by Lemma \ref{lem:nest}(a) is precisely $\det M^{(3)}(\tilde{f})$. By Theorem \ref{thm:sos-n4-n5}(a), $\det M^{(3)}(\tilde{f}) > 0$ for all $u_k, v_k > 0$. Taking the limit $u_k, v_k \to 0^+$ for unused indices extends total nonnegativity to all $n \le 3$ and all $d \ge 1$.
 
-For $(n, d) = (5, 3)$, exhaustive exact symbolic computation (\texttt{verify\_q11\_n5\_d3}) confirms that all $16$ entries, all $36$ minors of order $2$, and all $16$ minors of order $3$ of $M^{(3)}(\tilde{f})$ have strictly positive monomial coefficients, and Theorem \ref{thm:sos-n4-n5}(b) establishes $\det M^{(3)}(\tilde{f}) > 0$. Thus $M^{(3)}(f)$ is strictly totally positive for all $n = 5$ positive linear products.
+For $(n, d) = (5, 3)$, the bottom-left entry $M^{(3)}(\tilde{f})_{3,0} = a_{3,3}$ vanishes identically because total degree $3 + 3 = 6 > 5$. Exhaustive exact symbolic computation (\texttt{verify\_q11\_n5\_d3}) confirms that the remaining $15$ entries, all $36$ minors of order $2$, and all $16$ minors of order $3$ of $M^{(3)}(\tilde{f})$ are nonzero with positive monomial coefficients, and Theorem \ref{thm:sos-n4-n5}(b) establishes $\det M^{(3)}(\tilde{f}) > 0$. Thus $M^{(3)}(f)$ is totally nonnegative (with every structurally nonzero minor strictly positive) for all $n = 5$ positive linear products.
+\end{proof}
+
+\subsection{Exact All-\texorpdfstring{$n$}{n} Quadratic-Form Mechanism for \texorpdfstring{$\det M^{(3)}$}{det M(3)}}
+
+We next give a self-contained, purely algebraic proof (requiring no computer assistance) of the exact coefficient of $u_i^3 v_i u_j v_j^3$ in $\det M^{(3)}(\tilde{f})$ for every $n \ge 2$.
+
+\begin{proposition}[Exact Coefficient of $u_i^3 v_i u_j v_j^3$]\label{prop:Qm}
+Let $n \ge 2$ and $m = n - 2$. For every pair of distinct indices $i \neq j$ in $[n]$, the coefficient of $u_i^3 v_i u_j v_j^3$ in $\det M^{(3)}(\tilde{f})$ as a polynomial in the remaining $m$ pairs $\{(u_r, v_r) : r \in [n]\setminus\{i, j\}\}$ is identically
+\[
+[u_i^3 v_i u_j v_j^3] \det M^{(3)}(\tilde{f})
+= Q_m(w) := \sum_{r \in [n]\setminus\{i,j\}} w_r^2 - \sum_{\substack{r < s \\ r, s \in [n]\setminus\{i,j\}}} w_r w_s,
+\qquad w_r := u_r v_r.
+\]
+\end{proposition}
+
+\begin{proof}
+By symmetry take $i = 1, j = 2$, and write $g(x, y) := \prod_{r=3}^n (1 + u_r x + v_r y) = \sum a'_{p,q} x^p y^q$. In every entry $a_{p, q}$ of $M^{(3)}(\tilde{f}) = (a_{p, 3-c})_{0 \le p, c \le 3}$, each linear factor $(1 + u_1 x + v_1 y)$ or $(1 + u_2 x + v_2 y)$ contributes at most one of $\{1, u_k, v_k\}$ (never $u_k v_k$ or a square). In the $4\times 4$ determinant expansion $\sum_{\sigma \in S_4} \operatorname{sgn}(\sigma)\prod_{p=0}^3 a_{p, 3-\sigma(p)}$, obtaining $u_1^3 v_1$ from four entries forces the three rows $p = 1, 2, 3$ to contribute $u_1$ (row $p = 0$ has $u$-degree $0$) and row $p = 0$ to contribute $v_1$. Symmetrically, obtaining $u_2 v_2^3$ forces the three columns $c = 0, 1, 2$ (where $3 - c \ge 1$) to contribute $v_2$ and column $c = 3$ (where $3 - c = 0$) to contribute $u_2$. Consequently, replacing each entry of $M^{(3)}(\tilde{f})$ by its forced $(u_1, v_1, u_2, v_2)$-coefficient yields the exact $4\times 4$ extraction matrix
+\[
+[u_1^3 v_1 u_2 v_2^3]\det M^{(3)}(\tilde{f})
+= \det \begin{pmatrix}
+a'_{0,1} & 1 & 0 & 0 \\
+a'_{0,2} & a'_{0,1} & 1 & 0 \\
+a'_{1,2} & a'_{1,1} & a'_{1,0} & 1 \\
+a'_{2,2} & a'_{2,1} & a'_{2,0} & a'_{1,0}
+\end{pmatrix}
+\]
+(noting $[v_1 u_2]a_{0,0} = [v_1 v_2]a_{0,1} = [u_1 u_2]a_{1,0} = 0$ and $a'_{0,0} = 1$). Expanding along the first row gives
+\begin{align}\label{eq:E-8term}
+E &:= (a'_{0,1})^2(a'_{1,0})^2 - (a'_{0,1})^2 a'_{2,0} - a'_{0,2}(a'_{1,0})^2 + a'_{0,2} a'_{2,0} \nonumber \\
+&\quad - a'_{0,1} a'_{1,0} a'_{1,1} + a'_{0,1} a'_{2,1} + a'_{1,0} a'_{1,2} - a'_{2,2}.
+\end{align}
+Every term in $E$ has bidegree $(2, 2)$ in $(u_3, \dots, u_n; v_3, \dots, v_n)$, so up to relabeling and $u \leftrightarrow v$ symmetry there are only seven possible monomial patterns. Counting the multiplicity of each representative across the eight terms of \eqref{eq:E-8term} (using that $a'_{p,q}$ sums over disjoint $p$- and $q$-subsets of indices):
+\begin{enumerate}
+\item $u_3^2 v_3^2 = w_3^2$: $1 - 0 - 0 + 0 - 0 + 0 + 0 - 0 = +1$.
+\item $u_3^2 v_3 v_4$ (and symmetrically $u_3 u_4 v_3^2$): $2 - 0 - 1 + 0 - 1 + 0 + 0 - 0 = 0$.
+\item $u_3^2 v_4^2$: $1 - 0 - 0 + 0 - 1 + 0 + 0 - 0 = 0$.
+\item $u_3 v_3 u_4 v_4 = w_3 w_4$: $4 - 2 - 2 + 1 - 2 + 0 + 0 - 0 = -1$.
+\item $u_3^2 v_4 v_5$ (and symmetrically $u_4 u_5 v_3^2$): $2 - 0 - 1 + 0 - 2 + 0 + 1 - 0 = 0$.
+\item $u_3 v_3 u_4 v_5$: $4 - 2 - 2 + 1 - 3 + 1 + 1 - 0 = 0$.
+\item $u_3 u_4 v_5 v_6$: $4 - 2 - 2 + 1 - 4 + 2 + 2 - 1 = 0$.
+\end{enumerate}
+Therefore $E = \sum_{r=3}^n w_r^2 - \sum_{3 \le r < s \le n} w_r w_s = Q_m(w)$ identically for every $m \ge 0$.
 \end{proof}
 
 \section{Proof of Theorem \texorpdfstring{\ref{thm:q11}}{1.1}: Negative Regimes and Structural Repairs}
@@ -299,11 +357,7 @@ Writing $\binom{m}{a, b} := \frac{m!}{a!\, b!\, (m-a-b)!}$ (with $\binom{m}{a, b
 \item for $i \ge 1$ and $j = 0$: $a_{i,0}(L) = \big(\binom{m}{i-1} + \binom{m}{i-2}\big) L + O(1)$;
 \item for $(i, j) = (0, 0)$: $a_{0,0}(L) = 1$.
 \end{itemize}
-Now form $M^{(3)}(f_{m,L}) = (a_{i, 3-j}(L))_{0 \le i, j \le 3}$. Multiply row $0$ by $L$, multiply column $3$ by $L$, and divide every entry of the resulting $4\times 4$ matrix by $L^2$. This multiplies the determinant by $L \cdot L \cdot L^{-8} = L^{-6}$, while every entry becomes a polynomial in $L^{-1}$. Taking $L \to \infty$ gives
-\[
-[L^6]\det M^{(3)}(f_{m,L}) = \det \widetilde{M}(m),
-\]
-where $\widetilde{M}(m)$ is the explicit $4\times 4$ matrix
+Form $M^{(3)}(f_{m,L}) = (a_{i, 3-j}(L))_{0 \le i, j \le 3}$. Multiply row $0$ by $L$, multiply column $3$ by $L$, and divide every entry of the resulting $4\times 4$ matrix by $L^2$. This multiplies the determinant by $L \cdot L \cdot L^{-8} = L^{-6}$, while every entry becomes a polynomial in $L^{-1}$. Taking $L \to \infty$ gives $[L^6]\det M^{(3)}(f_{m,L}) = \det \widetilde{M}(m)$, where
 \begin{equation}\label{eq:M-tilde}
 \widetilde{M}(m) =
 \begin{pmatrix}
@@ -313,11 +367,11 @@ where $\widetilde{M}(m)$ is the explicit $4\times 4$ matrix
 \frac{m(m-1)(m-2)(m-3)}{4} & \frac{m(m-1)(m-2)}{2} & \binom{m}{2} & \binom{m}{2} + m
 \end{pmatrix}.
 \end{equation}
-Multiplying rows $0, 1, 2$ by $2$ and row $3$ by $4$ clears all denominators and scales the determinant by $32$, yielding the integer polynomial identity
+Subtracting row $1$ from row $0$ produces $(m, 1, 0, 0)$ in row $0$, and subtracting column $2$ from column $3$ produces $(0, 0, 1, m)^T$ in column $3$; expanding directly yields
 \[
-32 \det \widetilde{M}(m) = -16 m(m - 3) \qquad \Longrightarrow \qquad \det \widetilde{M}(m) = -\frac{m(m - 3)}{2},
+\det \widetilde{M}(m) = -\frac{m(m - 3)}{2}
 \]
-which is verified both by exact rational polynomial arithmetic in \texttt{verify\_zero\_float.py} and constructively in Lean 4.36.0 (\texttt{clearedLeadDet4\_eq}). For every $m \ge 4$ (i.e., every $n \ge 6$), $-m(m-3)/2 < 0$, so $\det M^{(3)}(f_{m,L}) < 0$ for all sufficiently large $L > 0$.
+(equivalently $32\det\widetilde{M}(m) = -16 m(m - 3)$ upon scaling rows $0,1,2$ by $2$ and row $3$ by $4$, also verified constructively in Lean 4.36.0 as \texttt{clearedLeadDet4\_eq}). For every $m \ge 4$ (i.e., every $n \ge 6$), $-m(m-3)/2 < 0$, so $\det M^{(3)}(f_{m,L}) < 0$ for all sufficiently large $L > 0$.
 
 Concretely, at $n = 6$ ($m = 4$) and $L = 30$,
 \[
@@ -339,7 +393,7 @@ For $n = 5$, consider the $1$-parameter positive linear product $\tilde{f}_L(x, 
 \[
 u = (5, 1, 1, L, 2L), \qquad v = (1, 3, 3L, 1, 1).
 \]
-Exact polynomial evaluation in \texttt{verify\_zero\_float.py} shows that $\det M^{(4)}(\tilde{f}_L)$ is a polynomial of degree $11$ in $L$ with leading coefficient $-15{,}552 < 0$. The smallest integer value yielding a negative determinant is $L = 134$, for which
+Exact polynomial evaluation in \texttt{verify\_zero\_float.py} (full expansion given in Appendix \ref{app:data}) shows that $\det M^{(4)}(\tilde{f}_L)$ is a polynomial of degree $11$ in $L$ with leading coefficient $-15{,}552 < 0$. Evaluating at $L = 133$ gives $+16{,}728{,}822{,}640{,}882{,}966{,}920{,}673{,}920 > 0$, while evaluating at $L = 134$ yields
 \[
 M^{(4)}(\tilde{f}_{134}) =
 \begin{pmatrix}
@@ -350,7 +404,7 @@ M^{(4)}(\tilde{f}_{134}) =
 0 & 0 & 0 & 72759722 & 397042
 \end{pmatrix}
 \]
-has exact determinant $-10{,}738{,}698{,}529{,}659{,}472{,}309{,}483{,}296 < 0$ (also verified in Lean 4.36.0 as \texttt{witness\_q11\_n5\_d4\_neg}). By Lemma \ref{lem:nest}(a), $M^{(4)}$ embeds in $M^{(d)}$ for every $d \ge 4$, completing the proof of the exact classification \eqref{eq:q11-iff}.
+with exact determinant $-10{,}738{,}698{,}529{,}659{,}472{,}309{,}483{,}296 < 0$ (verified in Lean 4.36.0 as \texttt{witness\_q11\_n5\_d4\_neg}). By Lemma \ref{lem:nest}(a), $M^{(4)}$ embeds in $M^{(d)}$ for every $d \ge 4$, completing the proof of the exact classification \eqref{eq:q11-iff}.
 
 \subsection{Shifted Univariate Failure (\texorpdfstring{$b_k \equiv 1$}{b\_k = 1}) via Hessenberg-Toeplitz Reduction}
 
@@ -373,20 +427,20 @@ M^{(5)}(g_5) =
 \end{pmatrix},
 \qquad \det M^{(5)}(g_5) = -1044 < 0.
 \]
-By continuity, the strictly positive linear product $g_{5,\varepsilon}(x, y) = (x + y + \varepsilon)^4 (x + y + 1)^3$ with $\varepsilon = 1/1000$ has $\det M^{(5)}(g_{5,\varepsilon}) \approx -990.382 < 0$ (verified exactly over $\mathbb{Q}$ in \texttt{verify\_zero\_float.py} and at $60$ digits in \texttt{hp\_check.py}).
+By continuity, the strictly positive linear product $g_{5,\varepsilon}(x, y) = (x + y + \varepsilon)^4 (x + y + 1)^3$ with $\varepsilon = 1/1000$ has $\det M^{(5)}(g_{5,\varepsilon}) \approx -990.382 < 0$ (verified exactly over $\QQ$ in \texttt{verify\_zero\_float.py} and at $60$ digits in \texttt{hp\_check.py}).
 
 \subsection{Proof of Proposition \texorpdfstring{\ref{prop:repair}}{1.2} (Structural Repairs)}
 
 \begin{proof}[Proof of Proposition \ref{prop:repair}]
-Normalize to $\tilde{f}(x, y) = \prod_{k=1}^n (1 + u_k x + v_k y)$ with $u_k = 1/c_k$ and $v_k = b_k/c_k$.
+By Lemma \ref{lem:nest}(b), it suffices to prove total nonnegativity of $M^{(d)}(f)$ for $1 \le d \le n$ (for $d > n$, $M^{(d)}(f)$ is obtained from $M^{(n)}(f)$ by prepending $d - n$ zero columns and appending $d - n$ zero rows, where $e_{d-j}(v)$ or $e_i(u)$ vanishes). Normalize to $\tilde{f}(x, y) = \prod_{k=1}^n (1 + u_k x + v_k y)$ with $u_k = 1/c_k > 0$ and $v_k = b_k/c_k > 0$.
 
-\emph{Case (a): all $c_k$ equal ($u_k \equiv u > 0$).} Writing $\tilde{f}(x, y) = \prod_{k=1}^n ((1 + u x) + v_k y) = \sum_{j=0}^n e_j(v) y^j (1 + u x)^{n-j}$, where $e_j(v) > 0$ is the $j$-th elementary symmetric polynomial in $(v_1, \dots, v_n)$, gives $a_{i, j} = e_j(v)\binom{n-j}{i} u^i$. Hence
+\emph{Case (a): all $c_k$ equal ($u_k \equiv u > 0$).} Writing $\tilde{f}(x, y) = \prod_{k=1}^n ((1 + u x) + v_k y) = \sum_{j=0}^n e_j(v) y^j (1 + u x)^{n-j}$, where $e_j(v) > 0$ is the $j$-th elementary symmetric polynomial in $(v_1, \dots, v_n)$ (strictly positive for $0 \le j \le n$), gives $a_{i, j} = e_j(v)\binom{n-j}{i} u^i$. For $d \le n$,
 \[
-M^{(d)}(\tilde{f})_{i, j} = a_{i, d-j} = u^i \binom{n - d + j}{i} e_{d-j}(v).
+M^{(d)}(\tilde{f})_{i, j} = a_{i, d-j} = u^i \binom{n - d + j}{i} e_{d-j}(v) \qquad (0 \le i, j \le d).
 \]
-Positive diagonal scaling on rows by $u^i > 0$ and columns by $e_{d-j}(v) > 0$ reduces $M^{(d)}(\tilde{f})$ to the shifted Pascal matrix $L_{i, j} = \binom{n - d + j}{i}$ ($0 \le i, j \le d$), which is the transpose of a contiguous submatrix of the Pascal triangle matrix $\big(\binom{r}{c}\big)_{r,c \ge 0}$ (with $\binom{r}{c} := 0$ for $r < 0$). Since the Pascal matrix is totally nonnegative by the Lindstr\"om-Gessel-Viennot lemma \cite{FallatJohnson2011}, so are its transpose and every submatrix.
+Positive diagonal scaling on rows by $u^i > 0$ and columns by $e_{d-j}(v) > 0$ reduces $M^{(d)}(\tilde{f})$ to the shifted Pascal matrix $L_{i, j} = \binom{n - d + j}{i}$ ($0 \le i, j \le d$), which is the transpose of a contiguous submatrix of the Pascal triangle matrix $\big(\binom{r}{c}\big)_{r,c \ge 0}$. Since the Pascal matrix is totally nonnegative by the Lindstr\"om-Gessel-Viennot lemma \cite{FallatJohnson2011}, so are its transpose and every submatrix.
 
-\emph{Case (b): all $b_k/c_k$ equal ($v_k \equiv v > 0$).} Symmetrically, $\tilde{f}(x, y) = \sum_{i=0}^n e_i(u) x^i (1 + v y)^{n-i}$ gives $a_{i, d-j} = e_i(u)\binom{n - i}{d - j} v^{d-j}$. Positive diagonal scaling reduces $M^{(d)}(\tilde{f})$ to $K_{i, j} = \binom{n - i}{d - j}$. Reversing both row order ($i' = d - i$) and column order ($j' = d - j$) multiplies every $k\times k$ minor by $((-1)^{k(k-1)/2})^2 = +1$ and transforms $K$ into $K'_{i', j'} = \binom{n - d + i'}{j'}$, which is again a submatrix of the Pascal matrix and hence totally nonnegative.
+\emph{Case (b): all $b_k/c_k$ equal ($v_k \equiv v > 0$).} Symmetrically, $\tilde{f}(x, y) = \sum_{i=0}^n e_i(u) x^i (1 + v y)^{n-i}$ gives $a_{i, d-j} = e_i(u)\binom{n - i}{d - j} v^{d-j}$ with $e_i(u) > 0$ for $0 \le i \le d \le n$. Positive diagonal scaling reduces $M^{(d)}(\tilde{f})$ to $K_{i, j} = \binom{n - i}{d - j}$. Reversing both row order ($i' = d - i$) and column order ($j' = d - j$) multiplies every $k\times k$ minor by $((-1)^{k(k-1)/2})^2 = +1$ and transforms $K$ into $K'_{i', j'} = \binom{n - d + i'}{j'}$, which is again a submatrix of the Pascal matrix and hence totally nonnegative.
 \end{proof}
 
 \section{Proof of Theorem \texorpdfstring{\ref{thm:q6}}{1.3}: Refutation of Fisk's Question 6 for All \texorpdfstring{$d \ge 2$}{d >= 2}}
@@ -398,16 +452,16 @@ Let $f(x, y) = \sum_{i+j \le n} a_{i,j} x^i y^j$ have total degree $n \ge d$ and
 \begin{itemize}
 \item For $i > n - d$, every entry of the last row ($r = d$) has total degree $(i + d) + s \ge i + d > n$, so row $d$ is identically zero and $c_i = 0$.
 \item At $i = 0$, reversing the $d + 1$ columns of $(a_{r, s})_{0 \le r, s \le d}$ produces $M^{(d)}(f) = (a_{r, d-s})_{0 \le r, s \le d}$ and multiplies the determinant by $(-1)^{\binom{d+1}{2}} = (-1)^{d(d+1)/2}$. Thus $c_0 = (-1)^{d(d+1)/2} \det M^{(d)}(f)$.
-\item At $i = n - d$, entry $(r, s)$ is $a_{n-d+r, s}$, whose total degree is $n - d + r + s > n$ whenever $r + s > d$. Thus the matrix is strictly zero below the anti-diagonal $r + s = d$, and its determinant is $c_{n-d} = (-1)^{d(d+1)/2} \prod_{r=0}^d a_{n-d+r,\, d-r}$.
+\item At $i = n - d$, entry $(r, s)$ is $a_{n-d+r, s}$, whose total degree is $n - d + r + s > n$ whenever $r + s > d$. Thus the matrix is zero below the anti-diagonal $r + s = d$, and its determinant is $c_{n-d} = (-1)^{d(d+1)/2} \prod_{r=0}^d a_{n-d+r,\, d-r}$.
 \end{itemize}
-Therefore $c_0 c_{n-d} = \det M^{(d)}(f) \prod_{r=0}^d a_{n-d+r,\, d-r}$. Whenever $\det M^{(d)}(f) < 0$, we have $c_0 c_{n-d} < 0$, so $F_d(f)$ has constant and leading coefficients of strictly opposite signs; by the Intermediate Value Theorem on $(0, \infty)$, $F_d(f)$ has a strictly positive real root and cannot lie in $\PP_1^+$.
+Therefore $c_0 c_{n-d} = \det M^{(d)}(f) \prod_{r=0}^d a_{n-d+r,\, d-r}$. Whenever $\det M^{(d)}(f) < 0$, we have $c_0 c_{n-d} < 0$, so $F_d(f)$ has constant and leading coefficients of opposite signs; by the Intermediate Value Theorem on $(0, \infty)$, $F_d(f)$ has a strictly positive real root and cannot lie in $\PP_1^+$.
 \end{proof}
 
-For example, applying Theorem \ref{thm:q6}(i) directly to Fisk's Remark 10 polynomial ($n = 3, d = 2$) yields $F_2(f_{\text{Fisk}})(x) = 1760 - 7936 x$, which has the strictly positive root $x = 55/248 > 0$.
+Applying Theorem \ref{thm:q6}(i) directly to Fisk's Remark 10 polynomial $f_{\text{Fisk}} = \det(I_3 + x A_{\text{Fisk}} + y B_{\text{Fisk}}) \in \PP_2^+$ (which Fisk introduced under Question 11 without connecting it back to Question 6) yields $F_2(f_{\text{Fisk}})(x) = 1760 - 7936 x$, which has the strictly positive root $x = 55/248 > 0$. Thus Question 6 fails at $d = 2$ already via Fisk's own Remark 10 pencil.
 
 \subsection{Inductive Lifting on \texorpdfstring{$\PP_2^+$}{P2+} for Every \texorpdfstring{$d \ge 2$}{d >= 2}}
 
-To refute Question 6 for \emph{every} integer $d \ge 2$ on $\PP_2^+$, we establish a degree-preserving inductive lifting lemma for polynomials whose $y$-degree equals $d$ and whose total degree equals $d + 1$.
+To extend the refutation of Question 6 to \emph{every} integer $d \ge 2$ (and in particular every $d \ge 3$) on $\PP_2^+$, we establish a degree-preserving inductive lifting lemma for polynomials whose $y$-degree equals $d$ and whose total degree equals $d + 1$.
 
 \begin{lemma}[Inductive Lifting for Question 6]\label{lem:q6-lift}
 Let $d \ge 2$, and let $f(x, y) = \sum_{i+j \le d+1} a_{i,j} x^i y^j$ have total degree $d + 1$ and $y$-degree $d$ (meaning $a_{r, d+1} = 0$ for all $r \ge 0$), with $a_{0, d} > 0$, $a_{1, d} > 0$, and $F_d(f)(x) = c_0 + c_1 x$ satisfying $c_0 c_1 < 0$. For $L > 0$, define
@@ -430,7 +484,7 @@ For $\tilde{c}_0(L) = \det(b_{r, s}(L))_{0 \le r, s \le d+1}$: row $r = 0$ has $
 [L^{d+1}] \tilde{c}_0(L) = (-1)^{0 + (d+1)} a_{0, d} \det(a_{r, s})_{0 \le r, s \le d} = (-1)^{d+1} a_{0, d}\, c_0.
 \]
 
-For $\tilde{c}_1(L) = \det(b_{1+r, s}(L))_{0 \le r, s \le d+1}$: since $h_L$ has total degree $d + 2$, the matrix is strictly zero below the anti-diagonal $r + s = d + 1$, so
+For $\tilde{c}_1(L) = \det(b_{1+r, s}(L))_{0 \le r, s \le d+1}$: since $h_L$ has total degree $d + 2$, the matrix is zero below the anti-diagonal $r + s = d + 1$, so
 \[
 \tilde{c}_1(L) = (-1)^{(d+1)(d+2)/2} \prod_{r=0}^{d+1} b_{1+r,\, d+1-r}(L).
 \]
@@ -452,7 +506,7 @@ A_0 = \begin{pmatrix} 5 & -2 & -2 \\ -2 & 10 & 9 \\ -2 & 9 & 10 \end{pmatrix}
 B_0 = \begin{pmatrix} 10 & -9 & -4 \\ -9 & 9 & 3 \\ -4 & 3 & 2 \end{pmatrix}
 = v_1 v_1^T + v_2 v_2^T,
 \]
-where $w_1 = (2, -1, -1)^T$, $w_2 = (0, 1, 1)^T$, $v_1 = (3, -3, -1)^T$, and $v_2 = (1, 0, -1)^T$. Clearly $A_0 \succ I_3 \succ 0$ (leading principal minors $5, 46, 87$) and $B_0 \succeq 0$ has rank $2$ ($\det B_0 = 0$; both quadratic form identities are formally proved in Lean 4.36.0 as \texttt{q6\_A0\_pos\_def} and \texttt{q6\_B0\_pos\_semidef}). Expanding $f_0(x, y) := \det(I_3 + x A_0 + y B_0)$ gives
+where $w_1 = (2, -1, -1)^T$, $w_2 = (0, 1, 1)^T$, $v_1 = (3, -3, -1)^T$, and $v_2 = (1, 0, -1)^T$. Clearly $A_0 \succ I_3 \succ 0$ (leading principal minors $5, 46, 87$) and $B_0 \succeq 0$ has rank $2$ ($\det B_0 = 0$; both quadratic-form identities are formally proved in Lean 4.36.0 as \texttt{q6\_A0\_pos\_def} and \texttt{q6\_B0\_pos\_semidef}). Expanding $f_0(x, y) := \det(I_3 + x A_0 + y B_0)$ gives
 \[
 f_0(x, y) = 87 x^3 + 398 x^2 y + 111 x^2 + 223 x y^2 + 259 x y + 25 x + 22 y^2 + 21 y + 1,
 \]
@@ -468,7 +522,7 @@ has total degree $d + 1$ and $F_d(\tilde{f}_d)(x) = c_0 + c_1 x$ with $c_0 c_1 <
 \[
 f_{d,\delta}(x, y) := \det\big(I_3 + x A_0 + y(B_0 + \delta I_3)\big) \prod_{j=1}^{d-2} (1 + L_j x + y) \in \PP_2^+
 \]
-whose coefficients are all strictly positive, whose total degree remains $d + 1$ (so $F_d(f_{d,\delta})$ remains linear, $c_0(\delta) + c_1(\delta) x$), and by continuity $c_0(\delta) c_1(\delta) < 0$ for small $\delta > 0$. Thus $F_d(f_{d,\delta})$ has a strictly positive real root and fails to lie in $\PP_1^+$ for every $d \ge 2$. (Concrete strictly positive definite perturbations at $\delta = 10^{-5}$ and $L_j = 1000$ are verified over $\mathbb{Q}$ for $d = 2, 3, 4$ in \texttt{verify\_q6\_all\_d}.)
+whose coefficients are all strictly positive (so $f_{d,\delta}$ lies strictly in Fisk's $\PP_2^+$), whose total degree remains $d + 1$ (so $F_d(f_{d,\delta})$ remains linear, $c_0(\delta) + c_1(\delta) x$), and by continuity $c_0(\delta) c_1(\delta) < 0$ for small $\delta > 0$. Thus $F_d(f_{d,\delta})$ has a strictly positive real root and fails to lie in $\PP_1^+$ for every $d \ge 2$. (Concrete strictly positive definite perturbations at $\delta = 10^{-5}$ and $L_j = 1000$ are verified over $\QQ$ for $d = 2, 3, 4$ in \texttt{verify\_q6\_all\_d}.)
 
 For (iii), Theorem \ref{thm:q6}(i) combined with Theorem \ref{thm:q11}(iii) and (iv) immediately refutes Question 6 on $\LL_2^+$ for $d = 3$ (all $n \ge 6$) and $d = 4$ ($n = 5$). Additionally, the explicit linear products $(1+x+y)^m (1+Lx+y)^a (1+x+Ly)^b$ for
 \[
@@ -498,18 +552,18 @@ Direct computation of the three nonzero $2\times 2$ minors in $\Phi_2(f)(x, y, z
 &\quad + (b_{11} c_{11} + 2 b_{12} c_{12} + b_{22} c_{22})
 + (\det B) f_{1,1}\, y + (\det C) f_{1,1}\, z.
 \end{align}
-Notice that the $x^2$, $1$, $y$, and $z$ coefficients of $-\Phi_2(f)$ are always strictly positive for $A, B, C \succ 0$: specifically, $\tr(BC) = b_{11} c_{11} + 2 b_{12} c_{12} + b_{22} c_{22} > 0$, $\tr(\operatorname{adj}(A) B \operatorname{adj}(A) C) = a_1^2 b_{22} c_{22} + 2 a_1 a_2 b_{12} c_{12} + a_2^2 b_{11} c_{11} > 0$, and $f_{1,1} = \tr(\operatorname{adj}(B) C) > 0$.
+The $x^2$, $1$, $y$, and $z$ coefficients of $-\Phi_2(f)$ are always strictly positive for $A, B, C \succ 0$: specifically, $\tr(BC) = b_{11} c_{11} + 2 b_{12} c_{12} + b_{22} c_{22} > 0$, $\tr(\operatorname{adj}(A) B \operatorname{adj}(A) C) = a_1^2 b_{22} c_{22} + 2 a_1 a_2 b_{12} c_{12} + a_2^2 b_{11} c_{11} > 0$, and $f_{1,1} = \tr(\operatorname{adj}(B) C) > 0$.
 
-By contrast, the linear coefficient $2\big(a_1 b_{22} c_{22} + a_2 b_{11} c_{11} + (a_1 + a_2) b_{12} c_{12}\big)$ can become \emph{strictly negative} whenever $b_{12} c_{12} < 0$ satisfies $|b_{12} c_{12}| > b_{22} c_{22}$ and $a_1 / a_2$ is sufficiently large. On the other hand, if $f$ is a product of two positive linear forms, then $A, B, C$ are simultaneously diagonal ($b_{12} = c_{12} = 0$), so every coefficient of $-\Phi_2(f)$ is strictly positive and every quadratic $\Phi_2(f)(x, \alpha, \beta)$ ($\alpha, \beta > 0$) has all negative coefficients and hence both roots in the open left half-plane.
+By contrast, the linear coefficient $2\big(a_1(b_{22} c_{22} + b_{12} c_{12}) + a_2(b_{11} c_{11} + b_{12} c_{12})\big)$ becomes \emph{strictly negative} whenever $b_{12} c_{12} < 0$ satisfies $|b_{12} c_{12}| > b_{22} c_{22}$ and $a_1 / a_2$ is sufficiently large. On the other hand, if $f$ is a product of two positive linear forms, then $A, B, C$ are simultaneously diagonal ($b_{12} = c_{12} = 0$), so every coefficient of $-\Phi_2(f)$ is strictly positive and every quadratic $\Phi_2(f)(x, \alpha, \beta)$ ($\alpha, \beta > 0$) has all negative coefficients and hence both roots in the open left half-plane.
 
 \begin{proof}[Proof of Theorem \ref{thm:q7}(i)]
-Choose the minimal integer matrices with $\det B = \det C = 1$ and $|b_{12} c_{12}| > b_{22} c_{22}$:
+Taking integer matrices with $\det B = \det C = 1$ and $|b_{12} c_{12}| > b_{22} c_{22}$ requires $|b_{12}| \ge 2$ when $b_{22} = 1$ (hence $b_{11} \ge 5$), and for $b_{11} = c_{11} = 5$, $b_{12} = -c_{12} = 2$, $b_{22} = c_{22} = 1$ the linear coefficient condition $a_1(1 - 4) + a_2(25 - 4) = 21 a_2 - 3 a_1 < 0$ holds precisely for $a_1 > 7 a_2$, giving the smallest choice
 \[
 A = \begin{pmatrix} 8 & 0 \\ 0 & 1 \end{pmatrix}, \qquad
 B = \begin{pmatrix} 5 & 2 \\ 2 & 1 \end{pmatrix}, \qquad
 C = \begin{pmatrix} 5 & -2 \\ -2 & 1 \end{pmatrix}.
 \]
-Positive definiteness is immediate from the quadratic-form identities $x^T A x = 8 x_1^2 + x_2^2$, $x^T B x = x_1^2 + (2 x_1 + x_2)^2$, and $x^T C x = x_1^2 + (2 x_1 - x_2)^2$ (formally proved in Lean 4.36.0 as \texttt{q7\_deg2\_A\_pos\_def}, \texttt{q7\_deg2\_B\_pos\_def}, and \texttt{q7\_deg2\_C\_pos\_def}). Hence
+Positive definiteness is immediate from $x^T A x = 8 x_1^2 + x_2^2$, $x^T B x = x_1^2 + (2 x_1 + x_2)^2$, and $x^T C x = x_1^2 + (2 x_1 - x_2)^2$ (formally proved in Lean 4.36.0 as \texttt{q7\_deg2\_A\_pos\_def}, \texttt{q7\_deg2\_B\_pos\_def}, and \texttt{q7\_deg2\_C\_pos\_def}). Hence
 \[
 f(x, y, z) = \det(I_2 + x A + y B + z C) = 8 x^2 + 13 x y + 13 x z + 9 x + y^2 + 18 y z + 6 y + z^2 + 6 z + 1 \in \PP_3^+.
 \]
@@ -521,7 +575,7 @@ Substituting into \eqref{eq:q7-deg2-general} gives
 \[
 x_{\pm} = \frac{3 \pm i\sqrt{450(1 + \alpha + \beta) - 9}}{25}, \qquad \RePart(x_{\pm}) = +\frac{3}{25} > 0,
 \]
-violating Hurwitz stability for every positive specialization $(\alpha, \beta)$. Finally, if $\deg(f) = 1$, i.e.\ $f = c + a x + b y + d z$ with $a, b, c, d > 0$, then $f_{1,1} = 0$ and $\Phi_2(f) = -b d < 0$ is a negative constant; hence $\deg = 2$ is sharp.
+violating Hurwitz stability (and real-rootedness) for every positive specialization $(\alpha, \beta)$. Finally, if $\deg(f) = 1$, i.e.\ $f = c + a x + b y + d z$ with $a, b, c, d > 0$, then $f_{1,1} = 0$ and $\Phi_2(f) = -b d < 0$ is a negative constant; hence $\deg = 2$ is sharp.
 \end{proof}
 
 \subsection{Simultaneous Degree-3 Refutation (\texorpdfstring{$k = 2$}{k = 2} and \texorpdfstring{$k = 3$}{k = 3}) and Linear-Product Failure}
@@ -567,21 +621,39 @@ H_3 &= \det \begin{pmatrix}
 20110200000000 & 55807705140000 & 32786386821804 \\
 0 & 1424808000000 & 3492191221200
 \end{pmatrix} \\
-&= -14{,}814{,}287{,}859{,}920{,}656{,}689{,}885{,}600{,}000{,}000{,}000 < 0
+&= -14{,}814{,}287{,}859{,}920{,}656{,}689{,}885{,}600{,}000{,}000{,}000{,}000 < 0
 \end{align*}
 (verified in Lean as \texttt{q7\_lin4\_hurwitz\_H3\_neg}, with right half-plane roots $\RePart(x) \approx +0.008831148507$ confirmed at $60$ digits in \texttt{hp\_check.py}). Thus Hurwitz stability fails for Question 7 even on products of four positive linear forms.
 \end{proof}
 
 \section{Formal and Computational Verification Architecture}
 
-All symbolic identities, determinant evaluations, Sylvester and quadratic-form positive definiteness certificates, and Routh-Hurwitz instability bounds in this paper are independently audited by five verification layers archived in the public MIT repository \url{https://github.com/lluiseriksson/fisk-2008-multivariate-determinants}:
+The verification architecture is archived in the public MIT repository \url{https://github.com/lluiseriksson/fisk-2008-multivariate-determinants} and clearly separates exact rational symbolic computation from kernel-level formal proofs:
 \begin{enumerate}
-\item \textbf{Zero-float exact rational verifier (\texttt{verify/verify\_zero\_float.py}):} Enforces an automated AST audit confirming $(0, 0, 0)$ (zero float literals, zero float/complex calls, zero numerical library imports). Performs exact integer Bareiss determinants, exact $\mathbb{Q}$ determinants, exact $12$-variable ($n = 6, d = 2$), $8$-variable ($n = 4, d = 4$, all $251$ minors), and $10$-variable ($n = 5, d = 3$, all $52$ proper minors plus SOS) polynomial identities, exact univariate polynomial checks for \eqref{eq:lead-m}, the $(n=5, d=4)$ family, and Lemma \ref{lem:q6-lift}, strictly positive definite Q6 perturbations at $d = 2, 3, 4$, Q6 linear-product counterexamples at $d = 3, 4, 5, 6, 7$, and all three Q7 refutations.
-\item \textbf{$60$-digit high-precision audit (\texttt{verify/hp\_check.py}):} Independently computes determinants, matrix eigenvalues, positive real roots of Q6 transforms, and open right half-plane roots of Q7 transforms at $60$ decimal digits in \texttt{mpmath} (\texttt{HP\_ALL\_PASS}).
-\item \textbf{Adversarial test suite (\texttt{tests/test\_fisk\_verification.py}):} Executes $14$ \texttt{pytest -W error} checks including six adversarial negative controls (verifying that float/math injection fails AST audit, indefinite/asymmetric matrices fail Sylvester checks, stable polynomials pass Hurwitz positivity, mutating the $d = 2$ orbit coefficient breaks the identity, and diagonalizing the degree-$2$ Q7 pencil restores uniform sign and stability).
-\item \textbf{Standalone \texttt{Init}-only Lean 4.36.0 formalization (\texttt{lean/FiskMultivariate.lean}):} Compiles with \texttt{-DwarningAsError=true}, zero \texttt{sorry}, zero \texttt{admit}, zero \texttt{native\_decide}, and zero \texttt{Classical.choice} (all $21$ theorems depend at most on $\{\texttt{propext}, \texttt{Quot.sound}\}$, audited by \texttt{lean/AuditAxioms.lean}). Proves universally over $\ZZ$ the quadratic-form positivity and sign-flip lemmas, the cleared-denominator leading determinant identity $32\det\widetilde{M}(m) = -16m(m-3)$ via a constructive axiom-free univariate polynomial ring, all quadratic-form positive definiteness certificates, the exact degree-$2$ Q7 identity, and all concrete determinant and Routh-Hurwitz witnesses.
-\item \textbf{Continuous integration (\texttt{.github/workflows/ci.yml}):} Runs all layers automatically on every push.
+\item \textbf{Zero-float exact rational verifier (\texttt{verify/verify\_zero\_float.py}):} Enforces an automated AST audit confirming $(0, 0, 0)$ (zero float literals, zero float/complex calls, zero numerical library imports). Performs exact integer Bareiss determinants, exact $\QQ$ Gaussian determinants, and exact sparse multivariate polynomial arithmetic for: the $12$-variable ($n = 6, d = 2$) two-orbit identity and all nine $2\times 2$ minors; the $8$-variable ($n = 4, d = 4$) enumeration of all $251$ minors and the SOS identity \eqref{eq:sos-n4}; the $10$-variable ($n = 5, d = 3$) entry-sparsity check ($a_{3,3} \equiv 0$, $15$ positive entries), all $36$ order-$2$ minors, all $16$ order-$3$ minors, and the SOS identity \eqref{eq:sos-n5}; the univariate polynomial identities for \eqref{eq:lead-m}, the degree-$11$ family for $(5, 4)$ (with $L = 133$ positive and $L = 134$ negative), and Lemma \ref{lem:q6-lift}; strictly positive definite Q6 perturbations at $d = 2, 3, 4$; Q6 linear-product counterexamples at $d = 3, 4, 5, 6, 7$; and all three Q7 refutations.
+\item \textbf{$60$-digit high-precision audit (\texttt{verify/hp\_check.py}):} Independently evaluates determinants, matrix eigenvalues, positive real roots of Q6 transforms, and open right half-plane roots of Q7 transforms at $60$ decimal digits in \texttt{mpmath} (\texttt{HP\_ALL\_PASS}).
+\item \textbf{Adversarial and synchronization test suite (\texttt{tests/test\_fisk\_verification.py}):} Executes $15$ \texttt{pytest -W error} checks including six adversarial negative controls (float/math AST rejection, indefinite/asymmetric Sylvester rejection, Hurwitz positivity of stable polynomials, mutated $d = 2$ orbit rejection, and diagonalized degree-$2$ Q7 stability) plus an automated check synchronizing every headline exact integer certificate printed in \texttt{paper/main.tex} against the verified values.
+\item \textbf{Standalone \texttt{Init}-only Lean 4.36.0 formalization (\texttt{lean/FiskMultivariate.lean}):} Compiles with \texttt{-DwarningAsError=true}, zero \texttt{sorry}, zero \texttt{admit}, zero \texttt{native\_decide}, and zero \texttt{Classical.choice} (all $21$ theorems depend at most on $\{\texttt{propext}, \texttt{Quot.sound}\}$, audited by \texttt{lean/AuditAxioms.lean}). Formally proves: the constructive quadratic-form lemmas for $Q_2$ and $Q_3$, the sign-flip $-m(m-3) < 0$ for all $m \ge 4$, the cleared-denominator leading determinant identity $32\det\widetilde{M}(m) = -16m(m-3)$ via a constructive axiom-free univariate polynomial ring, the $d = 2, n = 2$ identity, all quadratic-form positive definiteness and semidefiniteness certificates ($A_0, B_0$, $2\times 2$ Q7 triple, general $I_3 + v v^T$), the exact degree-$2$ Q7 formula, and all concrete determinant and Routh-Hurwitz witness evaluations. (The $8$-, $10$-, and $12$-variable polynomial expansions and minor enumerations are verified in the exact rational Python layer rather than Lean.)
+\item \textbf{Continuous integration (\texttt{.github/workflows/ci.yml}):} Runs all four verification jobs automatically on every push.
 \end{enumerate}
+
+\appendix
+
+\section{Exact Polynomial Data for \texorpdfstring{$(n, d) = (5, 4)$}{(n, d) = (5, 4)}}\label{app:data}
+
+For the $1$-parameter positive linear product $\tilde{f}_L(x, y) = \prod_{k=1}^5 (1 + u_k x + v_k y)$ with $u = (5, 1, 1, L, 2L)$ and $v = (1, 3, 3L, 1, 1)$ in Theorem \ref{thm:q11}(iv), exact expansion of $\det M^{(4)}(\tilde{f}_L)$ yields the degree-$11$ polynomial
+\begin{align*}
+\det M^{(4)}(\tilde{f}_L)
+&= -15552\, L^{11} + 2098224\, L^{10} - 2872638\, L^9 + 25369398\, L^8 \\
+&\quad + 37241604\, L^7 + 42092928\, L^6 + 31109394\, L^5 + 7596282\, L^4 \\
+&\quad + 875160\, L^3 + 32400\, L^2.
+\end{align*}
+Evaluating at $L = 133$ and $L = 134$ gives
+\begin{align*}
+\det M^{(4)}(\tilde{f}_{133}) &= +16{,}728{,}822{,}640{,}882{,}966{,}920{,}673{,}920 > 0, \\
+\det M^{(4)}(\tilde{f}_{134}) &= -10{,}738{,}698{,}529{,}659{,}472{,}309{,}483{,}296 < 0,
+\end{align*}
+confirming the sign change between $L = 133$ and $L = 134$, as verified identically by the exact rational verifier \texttt{verify\_zero\_float.py}.
 
 \begin{thebibliography}{9}
 
@@ -598,7 +670,7 @@ J. Reine Angew. Math. \textbf{658} (2011), 115-131 (arXiv:0909.1927).
 \bibitem{Eriksson2026FiskHankel}
 L.~Eriksson,
 \emph{Sharp Stability Thresholds and Refutations for Fisk's Derivative and Bivariate Hankel Determinant Questions},
-AI Research Registry, record \texttt{ARR-2026-5BYFVDRK3F8TWVJC} (2026),
+unrefereed preprint, AI Research Registry \texttt{ARR-2026-5BYFVDRK3F8TWVJC} (2026),
 \url{https://airr.science/papers/ARR-2026-5BYFVDRK3F8TWVJC/}.
 
 \bibitem{FallatJohnson2011}

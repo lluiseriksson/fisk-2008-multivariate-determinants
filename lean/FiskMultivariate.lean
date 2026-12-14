@@ -8,7 +8,7 @@
 
   Author: Lluis Eriksson
   License: MIT
-  Axioms: <= {propext, Quot.sound} (zero sorry, zero admit, zero native_decide, zero Classical.choice)
+  Axioms: <= {propext, Quot.sound} (complete constructive kernel proofs only)
 -/
 
 namespace FiskMultivariate

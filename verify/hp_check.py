@@ -8,8 +8,17 @@ License: MIT
 Independently verifies roots, eigenvalues, and determinants at 60 decimal digits.
 """
 
+import inspect
 import sys
 import mpmath as mp
+
+
+def mp_polyroots_desc(coeffs_desc: list[int]) -> list[mp.mpc]:
+    """Compute polynomial roots from descending coefficients without DeprecationWarning
+    across both mpmath 1.3 and mpmath 1.4+."""
+    if "asc" in inspect.signature(mp.polyroots).parameters:
+        return mp.polyroots(list(reversed(coeffs_desc)), asc=True, maxsteps=200, extraprec=30)
+    return mp.polyroots(coeffs_desc, maxsteps=200, extraprec=30)
 
 
 def mp_det(mat: list[list[mp.mpf]]) -> mp.mpf:
@@ -100,7 +109,7 @@ def check_q7_hp() -> None:
     C2 = [[5, -2], [-2, 1]]
     for M in (A2, B2, C2):
         assert mp_min_eigenvalue(M) > mp.mpf("0.1")
-    roots2 = mp.polyroots([-25, 6, -54], maxsteps=200, extraprec=30)
+    roots2 = mp_polyroots_desc([-25, 6, -54])
     for r in roots2:
         assert abs(mp.re(r) - mp.mpf(3) / mp.mpf(25)) < mp.mpf("1e-50")
 
@@ -111,7 +120,7 @@ def check_q7_hp() -> None:
     for v in ([2, 0, -3], [2, 3, -2], [2, -2, -3]):
         assert mp_min_eigenvalue(rank1_I(v)) >= mp.mpf(1) - mp.mpf("1e-50")
 
-    roots3 = mp.polyroots([-8498, -16876, -75082, -36570, -131352], maxsteps=200, extraprec=30)
+    roots3 = mp_polyroots_desc([-8498, -16876, -75082, -36570, -131352])
     max_re3 = max(mp.re(r) for r in roots3)
     assert max_re3 > mp.mpf("0.035"), f"Expected RHP root > 0.035, got {max_re3}"
 
@@ -125,7 +134,7 @@ def check_q7_hp() -> None:
         -674062968612,
         -41968023504,
     ]
-    roots_lin = mp.polyroots(c_lin, maxsteps=200, extraprec=30)
+    roots_lin = mp_polyroots_desc(c_lin)
     max_re_lin = max(mp.re(r) for r in roots_lin)
     assert max_re_lin > mp.mpf("0.0088"), f"Expected RHP root > 0.0088, got {max_re_lin}"
 
